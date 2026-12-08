@@ -24,3 +24,10 @@ allow if {
 	input.event_name in allowed_events
 	input.job_workflow_ref == "yagihash/rivus/.github/workflows/tagpr.yml@refs/heads/main"
 }
+
+# yagihash/mudi: the bump-tap job of tagpr.yml (Formula/mudi.rb).
+allow if {
+	input.sub == "repo:yagihash@1553908/mudi@1488573678:environment:release"
+	input.event_name in allowed_events
+	input.job_workflow_ref == "yagihash/mudi/.github/workflows/tagpr.yml@refs/heads/main"
+}
