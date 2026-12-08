@@ -3,7 +3,7 @@ class Mudi < Formula
   homepage "https://github.com/yagihash/mudi"
   # url and sha256 are rewritten by the bump-tap job of yagihash/mudi's tagpr.yml on each release.
   url "https://github.com/yagihash/mudi/releases/download/v0.0.1/mudi_0.0.1_source.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "0bcfc6a1b0d10b9b7cddf2fd165f426bf62530fc7944784cb05677e38426ce19"
   license "MIT"
   head "https://github.com/yagihash/mudi.git", branch: "main"
 
