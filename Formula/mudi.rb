@@ -2,8 +2,8 @@ class Mudi < Formula
   desc "TUI to list GitHub issues and hand one to Claude Code in a herdr worktree"
   homepage "https://github.com/yagihash/mudi"
   # url and sha256 are rewritten by the bump-tap job of yagihash/mudi's tagpr.yml on each release.
-  url "https://github.com/yagihash/mudi/releases/download/v0.4.0/mudi_0.4.0_source.tar.gz"
-  sha256 "2f132fbde666a5c0a6b5b679a49418f82ad00ed8b6f53b396d2f01a8fd8b7740"
+  url "https://github.com/yagihash/mudi/releases/download/v0.5.0/mudi_0.5.0_source.tar.gz"
+  sha256 "9df806024e28c7721d9e59bf376c0987fd1b624f6397ec6cf20673f1355ed61a"
   license "MIT"
   head "https://github.com/yagihash/mudi.git", branch: "main"
 
