@@ -1,8 +1,8 @@
 class Cage < Formula
   desc "Harness that runs coding agents in a sandbox, each as a GitHub App of its own"
   homepage "https://github.com/yagihash/cage"
-  url "https://github.com/yagihash/cage/releases/download/v0.18.8/cage_0.18.8_source.tar.gz"
-  sha256 "4333a021d89fac4ebd6ad07678d97f449722b684c643586b12e784acd49ba1c7"
+  url "https://github.com/yagihash/cage/releases/download/v0.18.9/cage_0.18.9_source.tar.gz"
+  sha256 "94133ee020f13099078c8624e0e59d8f846cff1ccc0534dc6c2ef2ff3e158f87"
   license "MIT"
   head "https://github.com/yagihash/cage.git", branch: "main"
 
