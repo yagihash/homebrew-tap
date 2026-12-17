@@ -4,6 +4,7 @@ class Rivus < Formula
   url "https://github.com/yagihash/rivus/releases/download/v0.1.11/rivus_0.1.11_source.tar.gz"
   sha256 "dfec464c4decadc0920b722c6c8093354bb502d9073f9200fed847508d5dc613"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/yagihash/rivus.git", branch: "main"
 
   depends_on "rustup" => :build
@@ -65,10 +66,20 @@ class Rivus < Formula
     tc = rust_home/"toolchains/#{toolchain}-#{arch}-apple-darwin"
     ENV["RUSTUP_HOME"] = rust_home
     rust_home.mkpath
+    # rivus reads a Rust project with the cfg of x86_64-unknown-linux-gnu on any host (DEFAULT_TARGET in
+    # extractor/rust/src/main.rs), so the toolchain needs that target's rust-std besides the host's. A toolchain
+    # installed by an older formula has only the host's: the target is added to it here.
+    rust_target = "x86_64-unknown-linux-gnu"
+    rustup = formula_opt_bin("rustup")/"rustup"
     toolchain_ready = (tc/"bin/cargo").exist? && Dir[tc/"lib/librustc_driver-*.dylib"].any?
-    unless toolchain_ready
-      system formula_opt_bin("rustup")/"rustup", "toolchain", "install", toolchain,
-             "--profile", "minimal", "-c", "rustc-dev", "-c", "llvm-tools", "-c", "rust-src", "--no-self-update"
+    if toolchain_ready
+      if Dir[tc/"lib/rustlib/#{rust_target}/lib/*"].none?
+        system rustup, "target", "add", rust_target, "--toolchain", toolchain
+      end
+    else
+      system rustup, "toolchain", "install", toolchain,
+             "--profile", "minimal", "-c", "rustc-dev", "-c", "llvm-tools", "-c", "rust-src",
+             "-t", rust_target, "--no-self-update"
     end
 
     home = buildpath/"home"
