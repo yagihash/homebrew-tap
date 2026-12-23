@@ -18,6 +18,8 @@ class Cage < Formula
     system "go", "build", *std_go_args(output: bin/"cage", ldflags: go_ldflags), "./cmd/cage"
     bin.install_symlink "cage" => "git-remote-cage"
     system "swiftc", "-O", "-target", "arm64-apple-macos14", "se/cage-se.swift", "-o", bin/"cage-se"
+
+    generate_completions_from_executable(bin/"cage", "completion")
   end
 
   test do
@@ -28,5 +30,10 @@ class Cage < Formula
     assert_match "is not a GitHub repository URL", output
 
     assert_predicate bin/"cage-se", :executable?
+
+    # Each script asks cage for the candidates, through its hidden command __complete.
+    [bash_completion/"cage", zsh_completion/"_cage", fish_completion/"cage.fish"].each do |script|
+      assert_match "__complete", script.read
+    end
   end
 end
