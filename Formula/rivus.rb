@@ -1,8 +1,8 @@
 class Rivus < Formula
   desc "Cross-file taint analysis query engine for Go, Dart and Rust"
   homepage "https://github.com/yagihash/rivus"
-  url "https://github.com/yagihash/rivus/releases/download/v0.4.6/rivus_0.4.6_source.tar.gz"
-  sha256 "519478d343976f8588bc3945f2cf7d1811a158583c72ed5f728a1fb6c5194201"
+  url "https://github.com/yagihash/rivus/releases/download/v0.4.7/rivus_0.4.7_source.tar.gz"
+  sha256 "8d00f174ee061958190b1a50ff53c00edd6e297c136023b26ae6179079ba059d"
   license "Apache-2.0"
   head "https://github.com/yagihash/rivus.git", branch: "main"
 
